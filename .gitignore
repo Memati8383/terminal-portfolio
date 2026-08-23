@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.freepi/
+.DS_Store
+*.local
+.ferpi/
