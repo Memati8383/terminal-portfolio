@@ -1,0 +1,19 @@
+# Ferit — Terminal Portfolyo
+> Güvenlik mimarı ve sistem geliştirici.
+
+## Öne çıkan projeler
+- Tengri: Windows sistem optimizasyonu (C++17, Dear ImGui, DirectX 11)
+- argus: OSINT & keşif konsolu (Python)
+- nirengi: Türkiye açık veri haritası (Python, MapLibre)
+- erlik: Android filo komuta paneli (C++17, Win32, DirectX 11)
+- HackKeys: Çevrimdışı Android klavyesi (Kotlin)
+- kadraj: Yerel video atölyesi (Tauri 2, Remotion 4, Rust)
+- ProxyScraper: Proxy stüdyosu (Rust, Tokio, Slint)
+- silgi: Windows kaldırıcı ve sistem temizleyici (Rust, Slint)
+- turkish-mcu-assistant: ESP32/ESP8266 için çevrimdışı Türkçe niyet sınıflandırıcı (C, Arduino)
+
+## Bağlantılar
+- E-posta: akdemirferit608@gmail.com
+- GitHub: https://github.com/Memati8383
+- Instagram: https://instagram.com/ferit22901
+- Site: https://memati8383.github.io/terminal-portfolio/
