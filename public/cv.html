@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ferit Akdemir — Özgeçmiş</title>
+  <meta name="description" content="Ferit Akdemir — Güvenlik Mimarı & Sistem Geliştirici. Özgeçmiş." />
+  <meta property="og:type" content="profile" />
+  <meta property="og:title" content="Ferit Akdemir — Özgeçmiş" />
+  <meta property="og:description" content="Güvenlik Mimarı & Sistem Geliştirici — açık kaynak araçlar, sıfır telemetri." />
+  <style>
+    :root {
+      --bg: #070303;
+      --panel: #120808;
+      --line: rgba(255, 43, 43, 0.28);
+      --accent: #ff2b2b;
+      --text: #f1e6e6;
+      --muted: #9b7a7a;
+      --cyan: #62f0ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+      line-height: 1.6;
+      padding: 32px 16px 64px;
+    }
+    a { color: var(--cyan); text-decoration: none; border-bottom: 1px dashed rgba(98, 240, 255, 0.45); }
+    a:hover { color: var(--accent); border-color: var(--accent); }
+    .sheet {
+      max-width: 860px;
+      margin: 0 auto;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 36px 40px;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.6);
+    }
+    .top { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: flex-start; }
+    h1 { margin: 0; font-size: 30px; color: var(--accent); letter-spacing: 0.02em; }
+    .role { color: var(--text); font-size: 14px; margin-top: 4px; }
+    .contact { text-align: right; font-size: 12px; color: var(--muted); }
+    .contact div { margin-bottom: 2px; }
+    h2 {
+      margin: 28px 0 10px;
+      font-size: 13px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 6px;
+    }
+    p { margin: 8px 0; font-size: 13.5px; }
+    .kv { display: grid; grid-template-columns: 170px 1fr; gap: 6px 12px; font-size: 13px; }
+    .kv .k { color: var(--muted); }
+    .exp { margin: 12px 0; }
+    .exp-head { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .exp-role { color: var(--cyan); font-weight: 700; font-size: 13.5px; }
+    .exp-date { color: var(--muted); font-size: 12px; }
+    .exp-desc { font-size: 13px; color: var(--text); margin-top: 2px; }
+    ul { margin: 6px 0 0; padding-left: 18px; font-size: 13px; }
+    li { margin-bottom: 4px; }
+    .projects { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 20px; }
+    .proj { border-left: 2px solid var(--accent); padding-left: 10px; }
+    .proj-name { color: var(--accent); font-weight: 700; font-size: 13px; }
+    .proj-meta { color: var(--cyan); font-size: 11.5px; }
+    .proj-desc { color: var(--muted); font-size: 12px; }
+    .actions { max-width: 860px; margin: 18px auto 0; display: flex; gap: 10px; }
+    .btn {
+      font-family: inherit;
+      font-size: 12px;
+      color: var(--text);
+      background: transparent;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 8px 14px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn:hover { color: var(--accent); border-color: var(--accent); }
+    @media (max-width: 640px) {
+      body { padding: 16px 10px 48px; }
+      .sheet { padding: 22px 18px; }
+      .contact { text-align: left; }
+      .kv { grid-template-columns: 1fr; gap: 2px; }
+      .kv .k { margin-top: 8px; }
+      .projects { grid-template-columns: 1fr; }
+    }
+    @media print {
+      body { background: #fff; color: #111; padding: 0; }
+      .sheet { background: #fff; border: none; box-shadow: none; padding: 0 4mm; max-width: none; }
+      .actions { display: none; }
+      a { color: #111; border-bottom: none; }
+      h1, h2, .proj-name { color: #b00; }
+      .role, p, .exp-desc, .exp-role, .proj-name { color: #111; }
+      .proj-meta { color: #444; }
+      .proj-desc, .exp-date, .contact, .kv .k { color: #555; }
+      .proj, h2 { border-color: #b00; }
+      h2 { break-after: avoid; }
+      .exp, .proj { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="actions">
+    <button class="btn" onclick="window.print()">Yazdır / PDF olarak kaydet</button>
+    <a class="btn" href="./cv-en.html">English</a>
+    <a class="btn" href="./">← Portfolyoya dön</a>
+  </div>
+
+  <article class="sheet">
+    <header class="top">
+      <div>
+        <h1>Ferit Akdemir</h1>
+        <div class="role">Güvenlik Mimarı &amp; Sistem Geliştirici</div>
+      </div>
+      <div class="contact">
+        <div><a href="mailto:akdemirferit608@gmail.com">akdemirferit608@gmail.com</a></div>
+        <div><a href="https://github.com/Memati8383">github.com/Memati8383</a></div>
+        <div><a href="https://memati8383.github.io/terminal-portfolio/">memati8383.github.io/terminal-portfolio</a></div>
+        <div>İstanbul, Türkiye</div>
+      </div>
+    </header>
+
+    <h2>Hakkımda</h2>
+    <p>
+      Siber güvenlik, otomasyon ve sistem programlama kesişiminde açık kaynak araçlar geliştiriyorum.
+      Windows'un alt seviyeli sistemlerinden (registry, MFT, süreç belleği) Android servislerine,
+      masaüstü ve web arayüzlerine kadar uçtan uca çalışıyorum. 35+ açık kaynak proje.
+    </p>
+    <p style="color: var(--muted)">"Okunur kod, çalışan çıktı, sıfır telemetri."</p>
+
+    <h2>Teknik Yığın</h2>
+    <div class="kv">
+      <div class="k">Diller</div><div>Python · C++ · C# · Kotlin · Rust · TypeScript · JavaScript</div>
+      <div class="k">Sistem & Masaüstü</div><div>Win32 · DirectX 11 · Dear ImGui · .NET 8 · Avalonia · Tauri 2 · Slint</div>
+      <div class="k">Güvenlik & Ağ</div><div>OSINT · recon · ağ protokolleri · proxy yönetimi · tersine mühendislik · güvenlik araçları</div>
+      <div class="k">Mobil & Web</div><div>Android · Jetpack Compose · Material 3 · Kotlin IME · React · Vite · FastAPI · Supabase</div>
+      <div class="k">Gömülü & AI</div><div>ESP32 / ESP8266 · C / Arduino · int8 model · RAG · Gemini · TTS</div>
+    </div>
+
+    <h2>Deneyim</h2>
+    <div class="exp">
+      <div class="exp-head">
+        <span class="exp-role">Bağımsız Geliştirici — Açık Kaynak</span>
+        <span class="exp-date">2023 — Günümüz</span>
+      </div>
+      <div class="exp-desc">
+        Masaüstü sistem araçları, güvenlik yazılımları, Android uygulamaları ve web tabanlı
+        veri panelleri geliştiriyorum. Tüm projeler açık kaynak, yerel öncelikli ve sıfır telemetri ilkesiyle.
+      </div>
+      <ul>
+        <li>Windows sistem optimizasyonu ve güvenlik tarama araçları (C++17, Rust, Python)</li>
+        <li>Android klavye ve ekran paylaşımı uygulamaları (Kotlin, Jetpack Compose)</li>
+        <li>OSINT / keşif konsolu ve proxy altyapısı (Python, Rust)</li>
+        <li>Yerel video stüdyosu ve gömülü Türkçe niyet sınıflandırıcı (Tauri 2, C, ESP32)</li>
+      </ul>
+    </div>
+
+    <h2>Öne Çıkan Projeler</h2>
+    <div class="projects">
+      <div class="proj">
+        <div class="proj-name">Tengri</div>
+        <div class="proj-meta">C++17 · Dear ImGui · DirectX 11</div>
+        <div class="proj-desc">80 ince ayar, 92 belgelenmiş registry anahtarı, MFT disk analizi, medya adası, ICMP gecikme ölçümü.</div>
+      </div>
+      <div class="proj">
+        <div class="proj-name">argus</div>
+        <div class="proj-meta">Python 3.10+ · sıfır bağımlılık</div>
+        <div class="proj-desc">Domain, IP, e-posta, telefon, kullanıcı adı (107 site) ve kişi taraması; saldırı yüzeyi, proxy yöneticisi.</div>
+      </div>
+      <div class="proj">
+        <div class="proj-name">nirengi</div>
+        <div class="proj-meta">Python · MapLibre · statik site</div>
+        <div class="proj-desc">Deprem, uçak, uydu, hava, trafik ve resmî yayınları tek haritada toplayan sunucusuz veri panosu. 19 katman.</div>
+      </div>
+      <div class="proj">
+        <div class="proj-name">erlik</div>
+        <div class="proj-meta">C++17 · Win32 · DirectX 11 · ImGui</div>
+        <div class="proj-desc">Android filo komuta paneli: canlı ekran, kumanda, dosya, konum, APK üretimi ve tünel yönetimi.</div>
+      </div>
+      <div class="proj">
+        <div class="proj-name">HackKeys</div>
+        <div class="proj-meta">Kotlin · Android IME</div>
+        <div class="proj-desc">Terminal, SSH ve kod yazımı için geliştirici odaklı, tamamen çevrimdışı klavye. Ağ izni yok.</div>
+      </div>
+      <div class="proj">
+        <div class="proj-name">kadraj</div>
+        <div class="proj-meta">Tauri 2 · Remotion 4 · Rust · TypeScript</div>
+        <div class="proj-desc">Yerel video atölyesi: masaüstü kabuğu, render hattı ve Türkçe TTS motorları. Bulut yok.</div>
+      </div>
+      <div class="proj">
+        <div class="proj-name">ProxyScraper</div>
+        <div class="proj-meta">Rust · Tokio · Slint</div>
+        <div class="proj-desc">48 kaynaktan paralel proxy toplama, HTTP/HTTPS/SOCKS4/SOCKS5 doğrulama, çevrimdışı GeoIP, rotating proxy.</div>
+      </div>
+      <div class="proj">
+        <div class="proj-name">silgi</div>
+        <div class="proj-meta">Rust · Slint</div>
+        <div class="proj-desc">Hızlı, yerel ve güvenli Windows kaldırıcı ve sistem temizleyici. Karantina, kalıntı tarayıcı.</div>
+      </div>
+      <div class="proj">
+        <div class="proj-name">turkish-mcu-assistant</div>
+        <div class="proj-meta">C · Arduino · Python</div>
+        <div class="proj-desc">ESP32 / ESP8266 için çevrimdışı, 51 KB int8 nicemlenmiş Türkçe niyet sınıflandırıcı. Cihazda bağımlılık yok.</div>
+      </div>
+    </div>
+
+    <h2>Diğer Açık Kaynak Projeler</h2>
+    <ul>
+      <li><strong>SteamForge</strong> — .NET 8 + Avalonia ile Steam hesap kontrol ve profil zenginleştirme aracı</li>
+      <li><strong>AntigravityNexus</strong> — Rust + Tauri v2 ile Windows 11 Fluent Acrylic IDE kontrol aracı</li>
+      <li><strong>niko-with-gemini</strong> — Gemini destekli, Supabase PostgreSQL tabanlı asistan ekosistemi</li>
+      <li><strong>RAG</strong> — doküman tabanlı soru-cevap uygulaması (Retrieval-Augmented Generation)</li>
+      <li><strong>ScreenShareApp</strong> — WebRTC ile gerçek zamanlı Android ekran paylaşımı</li>
+      <li><strong>steamless</strong> — C++17 / Win32 / DirectX 11 ile yerel Steam DRM aracı</li>
+      <li><strong>PyCraft</strong> — Ursina Engine ile açık kaynak Minecraft klonu</li>
+      <li><strong>Ataturk-AI-Voice</strong> — FastAPI + RVC ile ses yeniden oluşturma web uygulaması</li>
+    </ul>
+
+    <h2>Diller</h2>
+    <div class="kv">
+      <div class="k">Türkçe</div><div>Ana dil</div>
+      <div class="k">İngilizce</div><div>Teknik okuma / yazma</div>
+    </div>
+
+    <h2>Bağlantılar</h2>
+    <div class="kv">
+      <div class="k">GitHub</div><div><a href="https://github.com/Memati8383">github.com/Memati8383</a></div>
+      <div class="k">Portfolyo</div><div><a href="https://memati8383.github.io/terminal-portfolio/">memati8383.github.io/terminal-portfolio</a></div>
+      <div class="k">Instagram</div><div><a href="https://instagram.com/ferit22901">@ferit22901</a></div>
+      <div class="k">E-posta</div><div><a href="mailto:akdemirferit608@gmail.com">akdemirferit608@gmail.com</a></div>
+    </div>
+  </article>
+</body>
+</html>
