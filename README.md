@@ -11,6 +11,7 @@ Etkileşimli terminal portfolyosu. Vite + TypeScript, sıfır runtime bağımlı
 - **Sanal dosya sistemi** — `ls`, `cd`, `cat`, `grep`, `find`, `head`, `tail`, `wc`; proje README'leri ve gizli bir easter egg.
 - **Anlık TR / EN** — ekrandaki eski çıktılar dahil her şey tek tıkla yeniden çizilir; ilk ziyarette tarayıcı diline göre otomatik seçim.
 - **5 tema** — red, green, amber, cyan ve açık tema (`light`).
+- **Kendi sunucunda font** — JetBrains Mono (variable, latin + latin-ext, ~43 KB); dış font isteği yok.
 - **Efektler** — Matrix yağmuru, CRT, tuş sesi (WebAudio), hepsi açılıp kapanabilir.
 - **Eğlence** — terminalde `snake`, sinematik `hack`, demo `scan`, `cowsay`, `fortune`, `banner`.
 - **İki dilli CV** — `/cv.html` (TR) ve `/cv-en.html` (EN), yazdırma düzenli.
