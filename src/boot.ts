@@ -31,6 +31,8 @@ export type BootOptions = {
   storageKey?: string;
   /** Force the animation even if a guard says skip (testing / debugging). */
   force?: boolean;
+  /** Active UI language for the overlay chrome (log lines stay English). */
+  lang?: "tr" | "en";
   /** Called once when the overlay is gone and the site is revealed. */
   onDone?: () => void;
 };
@@ -121,7 +123,9 @@ export const runBoot = (opts: BootOptions): void => {
     fadeMs = 500,
     speed = 0.78,
     storageKey = "ferit-booted",
+    lang = "tr",
   } = opts;
+  const L = (tr: string, en: string) => (lang === "tr" ? tr : en);
 
   const body = document.body;
 
@@ -137,7 +141,7 @@ export const runBoot = (opts: BootOptions): void => {
   const overlay = document.createElement("div");
   overlay.className = "boot-overlay";
   overlay.setAttribute("role", "log");
-  overlay.setAttribute("aria-label", "System boot log");
+  overlay.setAttribute("aria-label", L("Sistem açılış günlüğü", "System boot log"));
   overlay.innerHTML = `
     <div class="boot-head">
       <span><span class="accent">TerminalOS</span> 2.0 · GNU/Linux 6.8.0-ferit x86_64</span>
@@ -147,24 +151,25 @@ export const runBoot = (opts: BootOptions): void => {
       <div class="boot-log" id="boot-log"></div>
       <aside class="boot-side">
         <pre class="boot-brand">╔════════════════════════╗
-║   N I R E N G I   O S  ║
+║  T E R M I N A L  O S  ║
 ╚════════════════════════╝</pre>
-        <div class="boot-spec-row"><span>KULLANICI</span><b>ferit</b></div>
-        <div class="boot-spec-row"><span>ÇEKİRDEK</span><b>6.8.0-ferit</b></div>
-        <div class="boot-spec-row"><span>MİMARİ</span><b>x86_64</b></div>
-        <div class="boot-spec-row"><span>TELEMETRİ</span><b class="green">0</b></div>
-        <div class="boot-spec-row"><span>MOD</span><b>yerel · açık kaynak</b></div>
-        <div class="boot-stamp">FERIT // TERMINAL PORTFOLYO</div>
+        <div class="boot-spec-row"><span>${L("KULLANICI", "USER")}</span><b>ferit</b></div>
+        <div class="boot-spec-row"><span>${L("ÇEKİRDEK", "KERNEL")}</span><b>6.8.0-ferit</b></div>
+        <div class="boot-spec-row"><span>${L("MİMARİ", "ARCH")}</span><b>x86_64</b></div>
+        <div class="boot-spec-row"><span>${L("TELEMETRİ", "TELEMETRY")}</span><b class="green">0</b></div>
+        <div class="boot-spec-row"><span>${L("MOD", "MODE")}</span><b>${L("yerel · açık kaynak", "local · open source")}</b></div>
+        <div class="boot-stamp">FERIT // ${L("TERMINAL PORTFOLYO", "TERMINAL PORTFOLIO")}</div>
       </aside>
     </div>
     <div class="boot-foot">
       <div class="boot-bar-row">
-        <div class="boot-bar"><div class="boot-bar-fill" id="boot-bar-fill"></div></div>
+        <div class="boot-bar" id="boot-bar" role="progressbar" aria-label="${L("Açılış ilerlemesi", "Boot progress")}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="boot-bar-fill" id="boot-bar-fill"></div></div>
         <span class="boot-pct" id="boot-pct">0%</span>
       </div>
       <div class="boot-bar-meta">
         <span id="boot-stage">initializing kernel...</span>
-        <span class="boot-skip">atlamak için bir tuşa bas veya tıkla</span>
+        <span class="boot-demo">${L("demo boot · gerçek sistem taraması değil", "demo boot · not a real system scan")}</span>
+        <span class="boot-skip">${L("atlamak için bir tuşa bas veya tıkla", "press any key or click to skip")}</span>
       </div>
     </div>
   `;
@@ -172,6 +177,7 @@ export const runBoot = (opts: BootOptions): void => {
 
   const log = overlay.querySelector<HTMLDivElement>("#boot-log")!;
   const fill = overlay.querySelector<HTMLDivElement>("#boot-bar-fill")!;
+  const bar = overlay.querySelector<HTMLDivElement>("#boot-bar")!;
   const pctEl = overlay.querySelector<HTMLSpanElement>("#boot-pct")!;
   const stageEl = overlay.querySelector<HTMLSpanElement>("#boot-stage")!;
 
@@ -187,6 +193,7 @@ export const runBoot = (opts: BootOptions): void => {
     const pct = Math.max(0, Math.min(100, Math.round(ratio * 100)));
     fill.style.width = `${pct}%`;
     pctEl.textContent = `${pct}%`;
+    bar.setAttribute("aria-valuenow", String(pct));
   };
 
   const pushLine = (line: BootLine) => {

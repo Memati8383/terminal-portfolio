@@ -1381,6 +1381,7 @@ const boot = () => {
 
   runBoot({
     lines: BOOT_LINES,
+    lang,
     storageKey: "ferit-booted",
     onDone: () => {
       input.disabled = false;

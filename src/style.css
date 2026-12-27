@@ -835,8 +835,18 @@ body.theme-light {
   margin-top: 6px;
 }
 
+.boot-demo {
+  flex: 1;
+  text-align: center;
+  opacity: 0.8;
+}
+
 .boot-skip {
   text-align: right;
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 2px 8px;
 }
 
 @media (max-width: 820px) {
@@ -870,8 +880,13 @@ body.theme-light {
     gap: 4px;
   }
 
+  .boot-demo {
+    text-align: left;
+  }
+
   .boot-skip {
     text-align: left;
+    align-self: flex-start;
   }
 }
 
