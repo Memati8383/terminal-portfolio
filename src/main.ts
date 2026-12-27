@@ -275,7 +275,7 @@ const setCwd = (next: string) => {
 
 const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
-const banner = `
+const banner = () => `
 <div class="banner">
  ███████╗███████╗██████╗ ██╗████████╗<br>
  ██╔════╝██╔════╝██╔══██╗██║╚══██╔══╝<br>
@@ -284,7 +284,7 @@ const banner = `
  ██║     ███████╗██║  ██║██║   ██║<br>
  ╚═╝     ╚══════╝╚═╝  ╚═╝╚═╝   ╚═╝
 </div>
-<div class="dim">sistem geliştirici · güvenlik mimarı · açık kaynak</div>
+<div class="dim">${T("sistem geliştirici · güvenlik mimarı · açık kaynak", "systems developer · security architect · open source")}</div>
 `;
 
 const helpText = () => T(
@@ -1063,7 +1063,7 @@ const execute = (raw: string): void => {
       }
       break;
     case "banner":
-      addOutput(banner);
+      addLive(() => banner());
       break;
     case "date":
     case "tarih":
@@ -1361,7 +1361,7 @@ setInterval(tickClock, 1000);
 
 /* ------------------------------- boot --------------------------------- */
 const showWelcome = () => {
-  addOutput(banner);
+  addLive(() => banner());
   addLive(() => `<span class="dim">${T("Hoş geldin. Keşfetmek için", "Welcome. To explore,")} <span class="accent">help</span> ${T("yaz ya da alttaki kısayolları kullan.", "or use the shortcuts below.")}</span>`);
   addLive(() => `<div class="welcome-grid">
     <div class="welcome-card"><div class="welcome-title">${T("PROJELER", "PROJECTS")}</div>${T("Açık kaynak araçların vitrini", "Showcase of open-source tools")}<div class="welcome-cmd">projects</div></div>

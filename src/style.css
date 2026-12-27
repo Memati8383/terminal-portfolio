@@ -538,6 +538,10 @@ body.theme-cyan {
   --muted: #7aa3a7;
 }
 
+body.theme-light .banner {
+  text-shadow: 0 0 6px rgba(180, 0, 0, 0.12);
+}
+
 body.theme-light {
   --bg: #f4efe6;
   --bg-soft: #ece5d9;
