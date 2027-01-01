@@ -144,6 +144,7 @@ const refreshChrome = () => {
   input.placeholder = searchMode
     ? T("geçmişte ara...", "search history...")
     : T("komut yaz... (help)", "type a command... (help)");
+  if (searchMode) renderSearchPreview();
   input.setAttribute("aria-label", T("Komut satırı", "Command line"));
   document.querySelector(".terminal")?.setAttribute("aria-label", T("Ferit terminal portfolyosu", "Ferit terminal portfolio"));
   document.querySelector("#term-body")?.setAttribute("aria-label", T("Terminal çıktısı", "Terminal output"));
@@ -197,6 +198,15 @@ const setSearchMode = (on: boolean) => {
   if (!on) {
     searchPreviewEl.textContent = "";
   }
+};
+
+// Single source for the Ctrl+R preview line so wording stays in one place across query, arrows and language switches.
+const renderSearchPreview = () => {
+  if (!searchMode) return;
+  const label = T("ara", "search");
+  searchPreviewEl.textContent = searchResults.length
+    ? `${label}: ${searchResults[searchIndex] ?? searchResults[0]}`
+    : T("geçmişte eşleşme yok", "no match in history");
 };
 
 const scrollToBottom = () => {
@@ -1215,7 +1225,7 @@ input.addEventListener("keydown", (event) => {
     const query = input.value.toLowerCase();
     searchResults = filterHistory(commandHistory, query);
     searchIndex = 0;
-    searchPreviewEl.textContent = searchResults.length ? `ara: ${searchResults[0]}` : "geçmişte eşleşme yok";
+    renderSearchPreview();
     return;
   }
 
@@ -1240,7 +1250,7 @@ input.addEventListener("keydown", (event) => {
       event.preventDefault();
       if (searchResults.length) {
         searchIndex = (searchIndex + (event.key === "ArrowDown" ? 1 : -1) + searchResults.length) % searchResults.length;
-        searchPreviewEl.textContent = `ara: ${searchResults[searchIndex]}`;
+        renderSearchPreview();
       }
       return;
     }
@@ -1301,7 +1311,7 @@ input.addEventListener("input", () => {
   const query = input.value.toLowerCase();
   searchResults = filterHistory(commandHistory, query);
   searchIndex = 0;
-  searchPreviewEl.textContent = searchResults.length ? `ara: ${searchResults[0]}` : "geçmişte eşleşme yok";
+  renderSearchPreview();
 });
 
 document.addEventListener("click", (event) => {

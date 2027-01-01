@@ -239,6 +239,51 @@ async function main() {
   await input.press("Control+l");
   await wait(50);
   check("Ctrl+L ekranı temizliyor", (await body.innerText()).trim() === "");
+  // Ctrl+R önizleme yerelleştirmesi (TR / EN)
+  await clear();
+  await input.fill("whoami");
+  await input.press("Enter");
+  await wait(80);
+  await input.fill("");
+  await input.press("Control+r");
+  await wait(50);
+  await page.keyboard.type("who");
+  await wait(80);
+  const previewTr = await page.locator("#search-preview").innerText();
+  check("Ctrl+R önizleme Türkçe", previewTr === "ara: whoami", previewTr);
+  // Açık önizleme dil değişince yeniden çizilmeli
+  await page.locator("#lang-btn").click();
+  await wait(100);
+  const previewLive = await page.locator("#search-preview").innerText();
+  check("Ctrl+R önizleme dil değişince İngilizceye döner", previewLive === "search: whoami", previewLive);
+  await page.locator("#lang-btn").click();
+  await wait(100);
+  await input.press("Escape");
+  await wait(50);
+  await input.fill("");
+  // İngilizce sitede aynı akış
+  await input.fill("lang en");
+  await input.press("Enter");
+  await wait(120);
+  await clear();
+  await input.fill("whoami");
+  await input.press("Enter");
+  await wait(80);
+  await input.fill("");
+  await input.press("Control+r");
+  await wait(50);
+  await page.keyboard.type("who");
+  await wait(80);
+  const previewEn = await page.locator("#search-preview").innerText();
+  check("Ctrl+R önizleme İngilizce", previewEn === "search: whoami", previewEn);
+  await input.press("Escape");
+  await wait(50);
+  await input.fill("");
+  await input.fill("lang tr");
+  await input.press("Enter");
+  await wait(120);
+  await clear();
+
   // Tab tamamlama
   await input.fill("who");
   await input.press("Tab");
